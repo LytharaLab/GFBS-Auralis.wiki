@@ -1,62 +1,66 @@
-GFBS-Auralis Wiki
+# GFBS-Auralis Wiki (by AI)
 
-Overview
+## Overview
 
 GFBS-Auralis is a sophisticated Minecraft mod that provides advanced 3D audio management capabilities. It offers a client-side sound engine with server-side control, enabling dynamic sound playback with precise spatial positioning, parameter control, and network synchronization.
 
-Features
+## Features
 
-• Advanced 3D Audio: Real-time spatial sound with distance attenuation
+- **Advanced 3D Audio**: Real-time spatial sound with distance attenuation
+- **Network Synchronization**: Server-controlled sound playback across multiple clients
+- **Dynamic Parameter Control**: Real-time adjustment of volume, pitch, speed, position, and more
+- **Priority-based Sound Management**: Intelligent sound eviction for optimal resource usage
+- **Cross-dimensional Support**: Automatic sound synchronization when players change dimensions
+- **Developer API**: Comprehensive API for mod developers
 
-• Network Synchronization: Server-controlled sound playback across multiple clients
+## User Guide (Commands)
 
-• Dynamic Parameter Control: Real-time adjustment of volume, pitch, speed, position, and more
+### Basic Sound Control
 
-• Priority-based Sound Management: Intelligent sound eviction for optimal resource usage
-
-• Cross-dimensional Support: Automatic sound synchronization when players change dimensions
-
-• Developer API: Comprehensive API for mod developers
-
-User Guide (Commands)
-
-Basic Sound Control
-
-Play a Sound
+**Play a Sound**
+```bash
 /gfbs_auralis play <sound> <id> <volume> <pitch> <speed> <static> <position> <looping> <priority> <min-distance> <max-distance> [targets]
+```
 
-
-Pause a Sound
+**Pause a Sound**
+```bash
 /gfbs_auralis pause <id> [targets]
+```
 
-
-Stop a Sound
+**Stop a Sound**
+```bash
 /gfbs_auralis stop <id> [targets]
+```
 
+### Parameter Adjustment
 
-Parameter Adjustment
-
-Set Volume
+**Set Volume**
+```bash
 /gfbs_auralis regulating volume <id> <volume> [targets]
+```
 
-
-Set Pitch
+**Set Pitch**
+```bash
 /gfbs_auralis regulating pitch <id> <pitch> [targets]
+```
 
-
-Set Position
+**Set Position**
+```bash
 /gfbs_auralis regulating position <id> <x> <y> <z> [targets]
+```
 
-
-Set Looping
+**Set Looping**
+```bash
 /gfbs_auralis regulating looping <id> <true|false> [targets]
+```
 
+## Developer Guide
 
-Developer Guide
+### Server API Usage
 
-Server API Usage
+The `AuralisServerApi` class provides static methods for server-side sound control:
 
-The AuralisServerApi class provides static methods for server-side sound control:
+```java
 // Play sound to specific players
 AuralisServerApi.playSound(
     "sound_id",           // Unique identifier
@@ -77,11 +81,13 @@ AuralisServerApi.playSound(
 AuralisServerApi.pauseSound("sound_id", targets);
 AuralisServerApi.stopSound("sound_id", targets);
 AuralisServerApi.setVolume("sound_id", 0.5f, targets);
+```
 
+## Configuration
 
-Configuration
+Server-side configuration via `GFBsAuralisConfig`:
 
-Server-side configuration via GFBsAuralisConfig:
+```properties
 # Maximum concurrent sounds per player
 maxConcurrentSounds=16
 
@@ -90,68 +96,42 @@ defaultVolume=1.0
 
 # Enable remote sound playback
 enableRemoteSounds=true
+```
 
+## Technical Details
 
-Technical Details
+### Sound Processing Pipeline
 
-Sound Processing Pipeline
+1. **Decoding**: OGG Vorbis files decoded to PCM via `OggVorbisDecoder`
+2. **Buffering**: PCM data cached in `SoundBufferCache`
+3. **Source Management**: `OpenALSourcePool` handles OpenAL source allocation
+4. **Spatial Processing**: Real-time distance attenuation and 3D positioning
+5. **Network Sync**: Client-state synchronization via network packets
 
-1. Decoding: OGG Vorbis files decoded to PCM via OggVorbisDecoder
-2. Buffering: PCM data cached in SoundBufferCache
-3. Source Management: OpenALSourcePool handles OpenAL source allocation
-4. Spatial Processing: Real-time distance attenuation and 3D positioning
-5. Network Sync: Client-state synchronization via network packets
-
-Priority System
+### Priority System
 
 Sounds are managed by priority (0-100):
-• Higher priority sounds are less likely to be evicted
+- Higher priority sounds are less likely to be evicted
+- Non-looping, low-priority sounds are evicted first when resources are limited
+- Automatic recycling of stopped sound sources
 
-• Non-looping, low-priority sounds are evicted first when resources are limited
+## For Users
+- Use descriptive IDs for easy sound management
+- Set appropriate min/max distances for spatial effects
+- Use priorities to ensure important sounds aren't interrupted
+- Consider performance impact of too many concurrent sounds
 
-• Automatic recycling of stopped sound sources
+## For Developers
+- Always check `AuralisApi.isInitialized()` before API calls
+- Release sound instances properly when no longer needed
+- Use appropriate sound formats (OGG Vorbis recommended)
+- Handle network latency in real-time sound applications
 
-Best Practices
+## Compatibility
 
-For Users
-
-• Use descriptive IDs for easy sound management
-
-• Set appropriate min/max distances for spatial effects
-
-• Use priorities to ensure important sounds aren't interrupted
-
-• Consider performance impact of too many concurrent sounds
-
-For Developers
-
-• Always check AuralisApi.isInitialized() before API calls
-
-• Release sound instances properly when no longer needed
-
-• Use appropriate sound formats (OGG Vorbis recommended)
-
-• Handle network latency in real-time sound applications
-
-Troubleshooting
-
-Common Issues:
-• "Engine not initialized": Mod is still loading or client-side only
-
-• "No free OpenAL sources": Too many concurrent sounds, increase pool size or adjust priorities
-
-• Sound not playing: Check resource location and file permissions
-
-• Network sync issues: Verify player connection and packet handlers
-
-Compatibility
-
-• Minecraft Version: 1.20.1+ (Forge)
-
-• Dependencies: LWJGL OpenAL, Forge Network API
-
-• Client-side only for sound processing
-
-• Server-side for sound control and synchronization
+- Minecraft Version: 1.20.1 (Forge)
+- Dependencies: LWJGL OpenAL, Forge Network API
+- Client-side only for sound processing
+- Server-side for sound control and synchronization
 
 - This document was written by AI.
