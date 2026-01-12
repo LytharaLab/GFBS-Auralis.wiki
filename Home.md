@@ -79,42 +79,6 @@ AuralisServerApi.stopSound("sound_id", targets);
 AuralisServerApi.setVolume("sound_id", 0.5f, targets);
 
 
-Client API Integration
-
-For client-side sound manipulation, use the AuralisApi:
-// Check if engine is initialized
-if (AuralisApi.isInitialized()) {
-    // Create and control sound instances
-    AuralisSoundInstance sound = AuralisApi.create(soundEvent);
-    sound.setVolume(1.0f)
-         .setPitch(1.0f)
-         .setPosition(vec3)
-         .setLooping(true);
-    
-    AuralisSoundInstance.bind(sound);
-    sound.play();
-}
-
-
-Architecture
-
-Core Components
-
-1. AuralisAL: OpenAL wrapper managing audio context and device
-2. AuralisEngine: Main sound engine handling instance management
-3. OpenALSourcePool: Resource pool for OpenAL audio sources
-4. SoundBufferCache: Cache for decoded audio buffers
-5. NetworkHandler: Packet system for client-server communication
-
-Network Protocol
-
-The mod uses a custom packet system (SoundControlPacket) with the following actions:
-• PLAY: Initiate sound playback
-
-• PAUSE/STOP: Control playback state
-
-• SET_* actions: Modify sound parameters in real-time
-
 Configuration
 
 Server-side configuration via GFBsAuralisConfig:
