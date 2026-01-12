@@ -134,4 +134,4 @@ Sounds are managed by priority (0-100):
 - Client-side only for sound processing
 - Server-side for sound control and synchronization
 
-- This document was written by AI.
+#### This document was written by AI.
