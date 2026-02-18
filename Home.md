@@ -1,4 +1,4 @@
-# GFBS-Auralis Wiki (by AI)
+# GFBS-Auralis Wiki
 
 ## Overview
 
